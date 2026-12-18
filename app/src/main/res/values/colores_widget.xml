@@ -1,0 +1,30 @@
+<resources>
+    <!-- Colores del widget. _claro / _oscuro son fijos; los que no llevan sufijo siguen al sistema. -->
+    <color name="widget_fondo_claro">#F5FAFF</color>
+    <color name="widget_texto_claro">#0D2A4A</color>
+    <color name="widget_texto_secundario_claro">#546E7A</color>
+    <color name="widget_boton_claro">#CDE5FF</color>
+    <color name="widget_boton_texto_claro">#001D32</color>
+    <color name="widget_armado_claro">#0277BD</color>
+    <color name="widget_armado_texto_claro">#FFFFFF</color>
+    <color name="widget_progreso_claro">#0277BD</color>
+    <color name="widget_pista_claro">#D3E4F5</color>
+    <color name="widget_fondo_oscuro">#121417</color>
+    <color name="widget_texto_oscuro">#E4E6EA</color>
+    <color name="widget_texto_secundario_oscuro">#A9B0B8</color>
+    <color name="widget_boton_oscuro">#22262B</color>
+    <color name="widget_boton_texto_oscuro">#94CCFF</color>
+    <color name="widget_armado_oscuro">#94CCFF</color>
+    <color name="widget_armado_texto_oscuro">#003352</color>
+    <color name="widget_progreso_oscuro">#94CCFF</color>
+    <color name="widget_pista_oscuro">#2A2E33</color>
+    <color name="widget_fondo">@color/widget_fondo_claro</color>
+    <color name="widget_texto">@color/widget_texto_claro</color>
+    <color name="widget_texto_secundario">@color/widget_texto_secundario_claro</color>
+    <color name="widget_boton">@color/widget_boton_claro</color>
+    <color name="widget_boton_texto">@color/widget_boton_texto_claro</color>
+    <color name="widget_armado">@color/widget_armado_claro</color>
+    <color name="widget_armado_texto">@color/widget_armado_texto_claro</color>
+    <color name="widget_progreso">@color/widget_progreso_claro</color>
+    <color name="widget_pista">@color/widget_pista_claro</color>
+</resources>

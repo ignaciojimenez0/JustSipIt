@@ -1,0 +1,12 @@
+<resources>
+    <!-- Con el sistema en oscuro, los colores "según el sistema" pasan a los oscuros. -->
+    <color name="widget_fondo">@color/widget_fondo_oscuro</color>
+    <color name="widget_texto">@color/widget_texto_oscuro</color>
+    <color name="widget_texto_secundario">@color/widget_texto_secundario_oscuro</color>
+    <color name="widget_boton">@color/widget_boton_oscuro</color>
+    <color name="widget_boton_texto">@color/widget_boton_texto_oscuro</color>
+    <color name="widget_armado">@color/widget_armado_oscuro</color>
+    <color name="widget_armado_texto">@color/widget_armado_texto_oscuro</color>
+    <color name="widget_progreso">@color/widget_progreso_oscuro</color>
+    <color name="widget_pista">@color/widget_pista_oscuro</color>
+</resources>
