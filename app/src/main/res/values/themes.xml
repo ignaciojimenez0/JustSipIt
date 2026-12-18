@@ -1,0 +1,16 @@
+<resources>
+    <!-- Ventana antes de que cargue Compose: oscura, como el tema por defecto. El tema real está en ui/Tema.kt -->
+    <style name="Theme.JustSipIt" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fondo_ventana</item>
+        <item name="android:colorAccent">#94CCFF</item>
+    </style>
+
+    <!-- Calendario y reloj de los selectores de fecha/hora. -->
+    <style name="Dialogo.Oscuro" parent="android:Theme.Material.Dialog">
+        <item name="android:colorAccent">#94CCFF</item>
+        <item name="android:colorBackground">#1F2124</item>
+    </style>
+    <style name="Dialogo.Claro" parent="android:Theme.Material.Light.Dialog">
+        <item name="android:colorAccent">#0277BD</item>
+    </style>
+</resources>

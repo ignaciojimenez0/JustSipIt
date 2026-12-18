@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Versión "según el sistema". Widget 3×2: arriba lo bebido hoy (toca para abrir la app), abajo de 1 a 4 botones de doble toque.
+     Los textos son solo de ejemplo (vista previa); el código pone los reales. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText,NestedWeights"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_fondo"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:id="@+id/zona_total"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="8dp">
+
+        <!-- El total y, solo en onzas, su equivalente en tazas al lado. -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:baselineAligned="true"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/total"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="1250 mL"
+                android:textColor="@color/widget_texto"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tazas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:maxLines="1"
+                android:text="≈ 5,3 tazas"
+                android:textColor="@color/widget_texto_secundario"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/objetivo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="de 2500 mL · 50 %"
+            android:textColor="@color/widget_texto_secundario"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            android:id="@+id/progreso"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="4dp"
+            android:max="100"
+            android:progress="50"
+            android:progressBackgroundTint="@color/widget_pista"
+            android:progressTint="@color/widget_progreso" />
+    </LinearLayout>
+
+    <!-- Botones. El código enseña los que tocan y oculta el resto:
+         1 → boton_a1 · 2 → a1 a2 · 3 → a1 a2 a3 · 4 → a1 a2 arriba y b1 b2 abajo (2×2). -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/fila_a"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/boton_a1"
+                style="@style/BotonWidget"
+                android:text="+100" />
+
+            <TextView
+                android:id="@+id/boton_a2"
+                style="@style/BotonWidget"
+                android:text="+300" />
+
+            <TextView
+                android:id="@+id/boton_a3"
+                style="@style/BotonWidget"
+                android:text="+750" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fila_b"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/boton_b1"
+                style="@style/BotonWidget"
+                android:text="+500" />
+
+            <TextView
+                android:id="@+id/boton_b2"
+                style="@style/BotonWidget"
+                android:text="+1000" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
