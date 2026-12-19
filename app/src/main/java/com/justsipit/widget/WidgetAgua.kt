@@ -26,7 +26,7 @@ import java.time.ZoneId
 
 /**
  * Widget 3×2. Arriba: lo bebido hoy (toca para abrir la app).
- * Abajo: +100 / +300 / +750 con DOBLE TOQUE para evitar sumas sin querer.
+ * Abajo: de 1 a 4 botones (los de Ajustes) con DOBLE TOQUE para evitar sumas sin querer.
  *
  * Android no detecta dobles toques en widgets, así que se hace a mano:
  * 1er toque → el botón se "arma" (cambia de color, muestra "¿+300?").
@@ -48,11 +48,13 @@ class WidgetAgua : AppWidgetProvider() {
         when (intent.action) {
             ACCION_TOQUE -> toque(context, intent.getIntExtra(EXTRA_BOTON, -1))
             ACCION_MEDIANOCHE -> actualizarTodos(context)
+            // Móvil recién encendido: datos reales y, de paso, la alarma de medianoche (se pierde al apagar).
+            Intent.ACTION_BOOT_COMPLETED -> actualizarTodos(context)
             else -> super.onReceive(context, intent)
         }
     }
 
-    /** [boton] = 0, 1 o 2 (izquierda, centro, derecha). Lo que suma se mira en Ajustes en ese momento. */
+    /** [boton] = posición, de 0 a 3. Lo que suma se mira en Ajustes en ese momento. */
     private fun toque(context: Context, boton: Int) {
         val ml = Ajustes.valores.value.botonesMl.getOrNull(boton) ?: return
         val ahora = SystemClock.elapsedRealtime()

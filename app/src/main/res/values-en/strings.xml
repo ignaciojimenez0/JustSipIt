@@ -108,6 +108,7 @@
     <string name="notificacion_titulo">Time to drink water! 💧</string>
     <string name="notificacion_retraso">You\'re %1$s behind · %2$s of %3$s so far.</string>
     <string name="notificacion_normal">You\'ve had %1$s of %2$s today.</string>
+    <string name="widget_cargando">Loading…</string>
     <string name="widget_progreso">of %1$s · %2$d%%</string>
     <string name="widget_cumplido">of %1$s · done! 🎉</string>
     <string name="widget_armado">+%1$s?</string>
