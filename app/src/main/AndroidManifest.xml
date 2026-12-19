@@ -3,6 +3,8 @@
 
     <!-- Para mostrar los recordatorios (Android 13+ lo pide al usuario). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Para refrescar el widget al encender el móvil (Android lo concede sin preguntar). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:name=".JustSipItApp"
@@ -31,6 +33,7 @@
             android:label="@string/widget_nombre">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

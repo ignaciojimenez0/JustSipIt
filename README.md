@@ -60,9 +60,6 @@ Es su índice interno, que se ha quedado desfasado (pasa al crear carpetas o ren
 - `ui/`: pantallas (`PantallaHoy`, `PantallaHistorial` + `GraficoHistorial`, `PantallaAjustes`), el círculo (`Comunes.kt`) y los colores (`Tema.kt`).
 
 ## Cosas por solucionar
-- **El widget enseña datos de ejemplo tras reiniciar el móvil** (visto en el móvil; se arregla al abrir la app). Sale "1250 mL de 2500" y 3 botones, aunque haya otros datos y 4 botones configurados. No se pierde nada.
-  - Causa probable: esos son los textos de ejemplo de `res/layout/widget_agua_oscuro.xml`, que también es el `initialLayout` de `widget_agua_info.xml`. Android lo enseña tras reiniciar hasta que la app manda los datos reales.
-  - Arreglo propuesto: (1) un `initialLayout` neutro, sin cifras ni botones falsos, dejando el de ejemplo solo en `previewLayout`; (2) refrescar el widget al encender el móvil (`BOOT_COMPLETED`, con su permiso). Comprobarlo reiniciando un móvil de verdad.
 - **Revisar el tamaño de la app**: en el móvil ocupa 42 MB (versión de depuración). El APK son 12,4 MB y casi todo es código de librerías (29,7 MB sin comprimir: Compose, Material 3, WorkManager…).
   - Propuesta: crear una versión *release* firmada con `isMinifyEnabled = true` (y `isShrinkResources = true`) en `app/build.gradle.kts`, medir cuánto baja y volver a probar la app entera (widget, avisos, copias).
   - Ojo: al pasar de la versión de depuración a la *release* seguramente haya que desinstalar, y eso borra los datos. Antes, exportar una copia desde Ajustes. Guardar bien la clave de firma: sin ella no se puede actualizar la app.
