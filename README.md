@@ -12,6 +12,9 @@ App Android para apuntar el agua que bebes y que te recuerde beber. Hecha a medi
 - **Historial**: un día por tarjeta, con el total y una barra de progreso (✔ si cumpliste). Toca un día para ver y borrar sus registros.
   - Arriba, un **gráfico de columnas** de los últimos **7 o 30 días**, con una línea discontinua en el objetivo, la media diaria y cuántos días lo cumpliste. Toca una columna para ver ese día exacto.
 - **Ajustes**: apariencia (tema **Oscuro** por defecto, Claro o Sistema; **idioma**: Sistema, Español o English; **unidades**: mL u onzas de EE. UU.; y **fecha y hora**: Sistema, Europeo (24 h, semana en lunes) o EE. UU. (12 h AM/PM, semana en domingo); todo esto cambia también el widget y los avisos), objetivo diario, **botones rápidos** (de 1 a 4, cada uno con su cantidad, en la app y el widget; cada unidad guarda las suyas y su objetivo, con botón para volver a los valores por defecto), activar o desactivar avisos, cada cuántos minutos (por defecto 30) y horario (por defecto de 8:00 a 0:00). Fuera de ese horario no avisa. Hay un botón **Probar notificación**.
+- **Calculadora del objetivo** (Ajustes → Objetivo → **Calcular**): con edad, peso (kg o lb), sexo, actividad y clima, propone cuánto beber al día, en mL u oz. Se puede usar como objetivo con un toque y deshacerlo.
+  - Los datos personales no se guardan ni salen del móvil (la app no tiene permiso de Internet). Solo se guarda el objetivo, si lo aceptas.
+  - Es una aproximación para adultos sanos. JustSipIt no es una herramienta médica.
 - **Widget "Agua de hoy" (3×2)**: arriba lo que llevas, con barra de progreso (al tocarlo se abre la app). Abajo, de 1 a 4 botones (por defecto **+100 / +300 / +750**; con 4, en cuadrícula 2×2), que suman con **doble toque**:
   - 1er toque: el botón cambia de color y pone `¿+300?`.
   - 2º toque en menos de 1 segundo: suma y muestra `✓`.
@@ -22,7 +25,7 @@ App Android para apuntar el agua que bebes y que te recuerde beber. Hecha a medi
   - **Importar**: elige el archivo. Antes de cambiar nada te enseña lo que trae y te deja elegir: registros, ajustes o ambos, y si **añadir** a los que ya tienes (sin duplicar) o **sustituirlos**. Luego sale **Deshacer** por si acaso.
   - Para pasar los datos a otro móvil: exporta en el viejo, lleva el archivo al nuevo (Drive, cable, Telegram…) e importa allí.
 - **Avisos**: "¡Hora de beber agua! 💧 Llevas X de Y mL hoy". Si tocas el aviso, se abre la app. Nunca se acumulan: cada aviso nuevo sustituye al anterior.
-  - Si vas por detrás de lo que "deberías llevar", lo dice: "Vas 250 mL por detrás · llevas 1000 de 2500 mL." Lo que deberías llevar es proporcional al horario (de 8:00 a 23:00, a las 15:30 ha pasado la mitad del horario, así que la mitad del objetivo). Si vas al día o por delante, sale el texto normal. En un horario que cruza la medianoche, después de las 0:00 no se calcula, porque los registros nuevos ya cuentan para el día siguiente.
+  - Si vas por detrás de lo que "deberías llevar", lo dice: "Vas 250 mL por detrás - llevas 1000 de 2500 mL." Lo que deberías llevar es proporcional al horario (de 8:00 a 23:00, a las 15:30 ha pasado la mitad del horario, así que la mitad del objetivo). Si vas al día o por delante, sale el texto normal. En un horario que cruza la medianoche, después de las 0:00 no se calcula, porque los registros nuevos ya cuentan para el día siguiente.
 
 ## Abrir y probar en el móvil
 1. En Android Studio: **File → Open** y elige esta carpeta (`just-sip-it`). Si pregunta, pulsa **Trust project**.
@@ -55,6 +58,7 @@ Es su índice interno, que se ha quedado desfasado (pasa al crear carpetas o ren
 - `avisos/Recordatorios.kt`: notificaciones, horario y el trabajo periódico (WorkManager).
 - `widget/WidgetAgua.kt`: el widget y su doble toque. Diseño en `res/layout/widget_agua.xml` y colores en `res/values*/colores_widget.xml`.
 - `datos/Unidades.kt`: mL ↔ onzas (1 fl oz = 29,5735 mL) y cómo se escriben las cantidades. Todo se guarda siempre en mL; la unidad solo cambia lo que se ve. Valores por defecto: 2500 mL con 100/300/750 mL, y 64 oz (la regla "8×8") con 4/8/16 oz (8 oz = el vaso estándar allí). Cada unidad guarda su objetivo y sus botones (`PerfilUnidad` en `Ajustes.kt`), en su propia unidad.
+- `datos/Calculadora.kt`: la fórmula de la calculadora, con sus fuentes y supuestos explicados (pantalla en `ui/DialogoCalculadora.kt`).
 - `ui/Formatos.kt`: horas de 24 h o de 12 h con AM/PM y si la semana empieza en lunes o domingo.
 - `Idioma.kt`: aplica el idioma elegido. **Todos los textos** están en `res/values/strings.xml` (español) y `res/values-en/strings.xml` (inglés): para cambiar o añadir una frase, hay que tocar los dos.
 - `ui/`: pantallas (`PantallaHoy`, `PantallaHistorial` + `GraficoHistorial`, `PantallaAjustes`), el círculo (`Comunes.kt`) y los colores (`Tema.kt`).
@@ -63,6 +67,3 @@ Es su índice interno, que se ha quedado desfasado (pasa al crear carpetas o ren
 - **Revisar el tamaño de la app**: en el móvil ocupa 42 MB (versión de depuración). El APK son 12,4 MB y casi todo es código de librerías (29,7 MB sin comprimir: Compose, Material 3, WorkManager…).
   - Propuesta: crear una versión *release* firmada con `isMinifyEnabled = true` (y `isShrinkResources = true`) en `app/build.gradle.kts`, medir cuánto baja y volver a probar la app entera (widget, avisos, copias).
   - Ojo: al pasar de la versión de depuración a la *release* seguramente haya que desinstalar, y eso borra los datos. Antes, exportar una copia desde Ajustes. Guardar bien la clave de firma: sin ella no se puede actualizar la app.
-
-## Ideas para el futuro
-- **Calculadora del objetivo según el peso** (en kg o lb): escribes tu peso y la app propone un objetivo diario, que puedes aceptar o cambiar. Reglas orientativas: unos 35 mL por kg, o en EE. UU. la mitad del peso en libras, en onzas. Antes de hacerla, revisar bien las recomendaciones.

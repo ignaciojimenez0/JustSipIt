@@ -164,14 +164,40 @@ fun PantallaAjustes(
         Text(stringResource(R.string.objetivo), style = MaterialTheme.typography.titleMedium)
         // Objetivo y botones se escriben y se guardan en la unidad elegida (cada unidad tiene los suyos).
         val sufijo = Unidades.sufijo(ajustes.unidad)
-        CampoNumero(
-            valor = ajustes.perfil.objetivo,
-            etiqueta = stringResource(R.string.objetivo_diario),
-            sufijo = sufijo,
-            rango = Unidades.rangoObjetivo(ajustes.unidad),
-            ayuda = stringResource(R.string.ayuda_objetivo),
-            onCambio = { n -> guardar { it.conPerfil(it.perfil.copy(objetivo = n)) } },
-        )
+        var calculadora by rememberSaveable { mutableStateOf(false) }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            CampoNumero(
+                valor = ajustes.perfil.objetivo,
+                etiqueta = stringResource(R.string.objetivo_diario),
+                sufijo = sufijo,
+                rango = Unidades.rangoObjetivo(ajustes.unidad),
+                ayuda = stringResource(R.string.ayuda_objetivo),
+                modifier = Modifier.weight(1f),
+                onCambio = { n -> guardar { it.conPerfil(it.perfil.copy(objetivo = n)) } },
+            )
+            OutlinedButton(onClick = { calculadora = true }, modifier = Modifier.padding(top = 12.dp)) {
+                Text(stringResource(R.string.calc_abrir))
+            }
+        }
+        if (calculadora) {
+            DialogoCalculadora(
+                unidad = ajustes.unidad,
+                onCancelar = { calculadora = false },
+                onUsar = { nuevo ->
+                    calculadora = false
+                    val antes = ajustes.perfil.objetivo
+                    val unidad = ajustes.unidad
+                    guardar { it.conPerfil(it.perfil.copy(objetivo = nuevo)) }
+                    // Deshacer devuelve el objetivo a esa misma unidad, aunque entretanto se haya cambiado.
+                    mensaje(context.getString(R.string.calc_guardado, "$nuevo ${Unidades.sufijo(unidad)}")) {
+                        guardar {
+                            if (unidad == UnidadApp.ML) it.copy(perfilMl = it.perfilMl.copy(objetivo = antes))
+                            else it.copy(perfilOz = it.perfilOz.copy(objetivo = antes))
+                        }
+                    }
+                },
+            )
+        }
 
         Text(stringResource(R.string.botones_rapidos), style = MaterialTheme.typography.labelLarge)
         // Cuántos botones (1–4). Las 4 cantidades se guardan siempre: quitar uno no lo borra.
