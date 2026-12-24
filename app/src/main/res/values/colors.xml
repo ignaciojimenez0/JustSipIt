@@ -1,4 +1,4 @@
 <resources>
-    <color name="fondo_icono">#FFFFFF</color>
+    <color name="fondo_icono">#000000</color>
     <color name="fondo_ventana">#0B0C0E</color>
 </resources>
